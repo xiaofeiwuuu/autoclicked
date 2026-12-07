@@ -1,21 +1,14 @@
-/* 应用标题 */
-"app_title" = "AutoClicker";
-"app_author" = "TinyWuyou";
-
 /* 基础设置 */
 "click_interval" = "点击间隔:";
 "click_count" = "点击次数:";
+"run_duration" = "运行时长:";
 "mouse_button" = "鼠标按键:";
 "click_type" = "点击类型:";
-"click_mode" = "点击模式:";
 "delay_start" = "延迟启动:";
 
 /* 按钮 */
 "start" = "开始";
 "stop" = "停止";
-"capture" = "捕获";
-"capture_position" = "捕获位置";
-"capturing" = "捕获中";
 
 /* 模式 */
 "follow_mouse" = "跟随鼠标";
@@ -32,24 +25,20 @@
 "double_click" = "双击";
 
 /* 人性化设置 */
-"humanize" = "人性化";
 "delay_variation" = "延迟波动:";
 "position_jitter" = "坐标抖动:";
 
 /* 坐标设置 */
-"coordinates" = "坐标:";
-"start_point" = "起点";
-"end_point" = "终点";
 
 /* 时间单位 */
 "milliseconds" = "毫秒";
 "seconds" = "秒";
 "minutes" = "分钟";
+"hours" = "小时";
 
 /* 提示信息 */
 "unlimited" = "(0=无限)";
 "immediately" = "(0 = 立即)";
-"area_size" = "区域大小";
 
 /* 快捷键 */
 "global_hotkeys" = "全局快捷键";
@@ -59,9 +48,9 @@
 
 /* 设置 */
 "settings" = "设置";
+"ok" = "好";
 "language" = "语言";
 "theme" = "主题";
-"appearance" = "外观";
 
 /* 主题 */
 "theme_system" = "跟随系统";
@@ -73,3 +62,39 @@
 "stopped" = "已停止";
 "clicked_count" = "已点击:";
 "times" = "次";
+
+/* Emergency Stop */
+"emergency_stop_hint" = "紧急停止：按 Esc 或快速左右晃动鼠标";
+
+/* Area Selection */
+"select_area" = "框选区域";
+"select_area_hint" = "拖动鼠标框选区域 · 按 Esc 取消";
+
+/* Screen Picking */
+"select_point" = "在屏幕上点选位置";
+"select_point_hint" = "点击要自动点击的位置 · 按 Esc 取消";
+"area_not_selected" = "尚未选择区域";
+"position_not_selected" = "尚未选择位置";
+"preview" = "预览";
+"follow_window" = "跟随窗口移动:";
+
+/* Sections */
+"section_click" = "点击设置";
+"section_target" = "点击目标";
+"section_humanize" = "人性化模拟";
+"follow_mouse_hint" = "在鼠标当前所在的位置点击";
+
+/* Sequence */
+"sequence_mode" = "多点序列";
+"add_position" = "添加位置";
+"record" = "录制";
+"edit_steps" = "编辑步骤";
+"steps_count" = "共 %d 步";
+"sequence_empty" = "尚未添加步骤";
+"loop_count" = "循环次数:";
+"round_interval" = "每轮间隔:";
+"recording_hint" = "已录制 %d 步 · 按 Esc 或 ⌘⇧X 结束";
+"step_drag" = "拖拽";
+"step_scroll" = "滚动";
+"wait_before" = "等待";
+"clear_all" = "清空";

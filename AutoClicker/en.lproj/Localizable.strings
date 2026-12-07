@@ -1,21 +1,14 @@
-/* App Title */
-"app_title" = "AutoClicker";
-"app_author" = "TinyWuyou";
-
 /* Basic Settings */
 "click_interval" = "Click Interval:";
 "click_count" = "Click Count:";
+"run_duration" = "Duration:";
 "mouse_button" = "Mouse Button:";
 "click_type" = "Click Type:";
-"click_mode" = "Click Mode:";
 "delay_start" = "Delay Start:";
 
 /* Buttons */
 "start" = "Start";
 "stop" = "Stop";
-"capture" = "Capture";
-"capture_position" = "Capture Position";
-"capturing" = "Capturing";
 
 /* Modes */
 "follow_mouse" = "Follow Mouse";
@@ -32,24 +25,20 @@
 "double_click" = "Double";
 
 /* Humanize Settings */
-"humanize" = "Humanize";
 "delay_variation" = "Delay Variation:";
 "position_jitter" = "Position Jitter:";
 
 /* Coordinate Settings */
-"coordinates" = "Coordinates:";
-"start_point" = "Start Point";
-"end_point" = "End Point";
 
 /* Time Units */
 "milliseconds" = "ms";
 "seconds" = "s";
 "minutes" = "min";
+"hours" = "h";
 
 /* Tips */
 "unlimited" = "(0=Unlimited)";
 "immediately" = "(0 = Immediate)";
-"area_size" = "Area Size";
 
 /* Hotkeys */
 "global_hotkeys" = "Global Hotkeys";
@@ -59,9 +48,9 @@
 
 /* Settings */
 "settings" = "Settings";
+"ok" = "OK";
 "language" = "Language";
 "theme" = "Theme";
-"appearance" = "Appearance";
 
 /* Themes */
 "theme_system" = "System";
@@ -73,3 +62,39 @@
 "stopped" = "Stopped";
 "clicked_count" = "Clicked:";
 "times" = "times";
+
+/* Emergency Stop */
+"emergency_stop_hint" = "Emergency stop: press Esc or shake the mouse left and right";
+
+/* Area Selection */
+"select_area" = "Select Area on Screen";
+"select_area_hint" = "Drag to select an area · Esc to cancel";
+
+/* Screen Picking */
+"select_point" = "Pick Position on Screen";
+"select_point_hint" = "Click the spot to auto-click · Esc to cancel";
+"area_not_selected" = "No area selected";
+"position_not_selected" = "No position selected";
+"preview" = "Preview";
+"follow_window" = "Follow window:";
+
+/* Sections */
+"section_click" = "Click";
+"section_target" = "Target";
+"section_humanize" = "Humanization";
+"follow_mouse_hint" = "Clicks wherever the pointer currently is";
+
+/* Sequence */
+"sequence_mode" = "Sequence";
+"add_position" = "Add Position";
+"record" = "Record";
+"edit_steps" = "Edit Steps";
+"steps_count" = "%d steps";
+"sequence_empty" = "No steps yet";
+"loop_count" = "Loops:";
+"round_interval" = "Loop Interval:";
+"recording_hint" = "Recorded %d steps · Esc or ⌘⇧X to finish";
+"step_drag" = "Drag";
+"step_scroll" = "Scroll";
+"wait_before" = "wait";
+"clear_all" = "Clear";

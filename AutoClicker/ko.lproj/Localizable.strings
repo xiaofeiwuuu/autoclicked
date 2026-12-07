@@ -1,21 +1,14 @@
-/* 앱 제목 */
-"app_title" = "AutoClicker";
-"app_author" = "TinyWuyou";
-
 /* 기본 설정 */
 "click_interval" = "클릭 간격:";
 "click_count" = "클릭 횟수:";
+"run_duration" = "실행 시간:";
 "mouse_button" = "마우스 버튼:";
 "click_type" = "클릭 유형:";
-"click_mode" = "클릭 모드:";
 "delay_start" = "지연 시작:";
 
 /* 버튼 */
 "start" = "시작";
 "stop" = "중지";
-"capture" = "캡처";
-"capture_position" = "위치 캡처";
-"capturing" = "캡처 중";
 
 /* 모드 */
 "follow_mouse" = "마우스 따라가기";
@@ -33,24 +26,20 @@
 "triple_click" = "트리플";
 
 /* 인간화 설정 */
-"humanize" = "인간화";
 "delay_variation" = "지연 변동:";
 "position_jitter" = "위치 흔들림:";
 
 /* 좌표 설정 */
-"coordinates" = "좌표:";
-"start_point" = "시작점";
-"end_point" = "끝점";
 
 /* 시간 단위 */
 "milliseconds" = "밀리초";
 "seconds" = "초";
 "minutes" = "분";
+"hours" = "시간";
 
 /* 팁 */
 "unlimited" = "(0=무제한)";
 "immediately" = "(0 = 즉시)";
-"area_size" = "영역 크기";
 
 /* 단축키 */
 "global_hotkeys" = "전역 단축키";
@@ -60,9 +49,9 @@
 
 /* 설정 */
 "settings" = "설정";
+"ok" = "확인";
 "language" = "언어";
 "theme" = "테마";
-"appearance" = "외관";
 
 /* 테마 */
 "theme_system" = "시스템";
@@ -75,3 +64,39 @@
 "stopped" = "중지됨";
 "clicked_count" = "클릭 수:";
 "times" = "회";
+
+/* Emergency Stop */
+"emergency_stop_hint" = "긴급 정지: Esc 키를 누르거나 마우스를 좌우로 빠르게 흔드세요";
+
+/* Area Selection */
+"select_area" = "화면에서 영역 선택";
+"select_area_hint" = "드래그하여 영역 선택 · Esc로 취소";
+
+/* Screen Picking */
+"select_point" = "화면에서 위치 선택";
+"select_point_hint" = "자동 클릭할 위치를 클릭 · Esc로 취소";
+"area_not_selected" = "선택된 영역 없음";
+"position_not_selected" = "선택된 위치 없음";
+"preview" = "미리보기";
+"follow_window" = "창 따라가기:";
+
+/* Sections */
+"section_click" = "클릭 설정";
+"section_target" = "클릭 대상";
+"section_humanize" = "인간화";
+"follow_mouse_hint" = "포인터가 있는 현재 위치를 클릭합니다";
+
+/* Sequence */
+"sequence_mode" = "시퀀스";
+"add_position" = "위치 추가";
+"record" = "녹화";
+"edit_steps" = "단계 편집";
+"steps_count" = "%d단계";
+"sequence_empty" = "단계가 없습니다";
+"loop_count" = "반복 횟수:";
+"round_interval" = "반복 간격:";
+"recording_hint" = "%d단계 녹화됨 · Esc 또는 ⌘⇧X로 종료";
+"step_drag" = "드래그";
+"step_scroll" = "스크롤";
+"wait_before" = "대기";
+"clear_all" = "지우기";

@@ -8,93 +8,103 @@
 import AppKit
 import Carbon
 
-/// 全局快捷键管理器
-class HotkeyManager: ObservableObject {
+/// 全局快捷键。按键、界面上显示的符号和说明文案都定义在这里，新增或修改快捷键只改这一处
+/// （README 里的说明需要手动同步）。
+enum HotkeyAction: UInt32, CaseIterable {
+    case start = 1
+    case stop
+    case capture
+
+    var keyCode: UInt32 {
+        switch self {
+        case .start: return UInt32(kVK_ANSI_S)
+        case .stop: return UInt32(kVK_ANSI_X)
+        case .capture: return UInt32(kVK_ANSI_P)
+        }
+    }
+
+    var modifiers: UInt32 {
+        UInt32(cmdKey | shiftKey)
+    }
+
+    /// 界面上显示的按键符号
+    var glyph: String {
+        switch self {
+        case .start: return "⌘⇧S"
+        case .stop: return "⌘⇧X"
+        case .capture: return "⌘⇧P"
+        }
+    }
+
+    /// 说明文案的本地化键
+    var titleKey: String {
+        switch self {
+        case .start: return "hotkey_start"
+        case .stop: return "hotkey_stop"
+        case .capture: return "hotkey_capture"
+        }
+    }
+}
+
+/// 全局快捷键管理器（Carbon RegisterEventHotKey）
+final class HotkeyManager {
     static let shared = HotkeyManager()
 
-    private var eventHandler: EventHandlerRef?
-    private var hotkeys: [String: EventHotKeyRef] = [:]
+    private static let signature: OSType = {
+        "ACLK".utf8.reduce(0) { ($0 << 8) | OSType($1) }
+    }()
 
-    // 回调闭包
-    var onStart: (() -> Void)?
-    var onStop: (() -> Void)?
-    var onCapture: (() -> Void)?
+    /// 快捷键按下时在主线程回调
+    var onAction: ((HotkeyAction) -> Void)?
+
+    private var eventHandler: EventHandlerRef?
+    private var hotKeyRefs: [HotkeyAction: EventHotKeyRef] = [:]
 
     private init() {}
 
-    /// 注册所有快捷键
+    /// 注册所有快捷键（重复调用无副作用）
     func registerHotkeys() {
-        // Cmd+Shift+S: 启动 (S = Start)
-        registerHotkey(
-            id: "start",
-            keyCode: UInt32(kVK_ANSI_S),
-            modifiers: UInt32(cmdKey | shiftKey)
-        )
+        guard hotKeyRefs.isEmpty else { return }
 
-        // Cmd+Shift+X: 停止 (X = Stop)
-        registerHotkey(
-            id: "stop",
-            keyCode: UInt32(kVK_ANSI_X),
-            modifiers: UInt32(cmdKey | shiftKey)
-        )
+        installEventHandler()
 
-        // Cmd+Shift+P: 捕获位置 (P = Position)
-        registerHotkey(
-            id: "capture",
-            keyCode: UInt32(kVK_ANSI_P),
-            modifiers: UInt32(cmdKey | shiftKey)
-        )
-    }
+        for action in HotkeyAction.allCases {
+            var hotKeyRef: EventHotKeyRef?
+            let status = RegisterEventHotKey(
+                action.keyCode,
+                action.modifiers,
+                EventHotKeyID(signature: Self.signature, id: action.rawValue),
+                GetEventDispatcherTarget(),
+                0,
+                &hotKeyRef
+            )
 
-    /// 注册单个快捷键
-    private func registerHotkey(id: String, keyCode: UInt32, modifiers: UInt32) {
-        var hotKeyRef: EventHotKeyRef?
-
-        // 使用简单的数字 ID 避免 hashValue 为负数的问题
-        let numericID: UInt32 = {
-            switch id {
-            case "start": return 1
-            case "stop": return 2
-            case "capture": return 3
-            default: return 0
+            if status == noErr, let hotKeyRef {
+                hotKeyRefs[action] = hotKeyRef
             }
-        }()
+        }
+    }
 
-        let hotKeyID = EventHotKeyID(signature: OSType(fourCharCodeToOSType("ACLK")), id: numericID)
+    /// 注销所有快捷键
+    func unregisterHotkeys() {
+        hotKeyRefs.values.forEach { UnregisterEventHotKey($0) }
+        hotKeyRefs.removeAll()
 
-        let status = RegisterEventHotKey(
-            keyCode,
-            modifiers,
-            hotKeyID,
-            GetEventDispatcherTarget(),
-            0,
-            &hotKeyRef
+        if let eventHandler {
+            RemoveEventHandler(eventHandler)
+            self.eventHandler = nil
+        }
+    }
+
+    private func installEventHandler() {
+        guard eventHandler == nil else { return }
+
+        var eventType = EventTypeSpec(
+            eventClass: OSType(kEventClassKeyboard),
+            eventKind: UInt32(kEventHotKeyPressed)
         )
 
-        if status == noErr, let hotKeyRef = hotKeyRef {
-            hotkeys[id] = hotKeyRef
-        }
-
-        // 安装事件处理器
-        if eventHandler == nil {
-            installEventHandler()
-        }
-    }
-
-    /// 将四字符代码转换为 OSType
-    private func fourCharCodeToOSType(_ code: String) -> OSType {
-        var result: OSType = 0
-        for char in code.utf8 {
-            result = (result << 8) | OSType(char)
-        }
-        return result
-    }
-
-    /// 安装事件处理器
-    private func installEventHandler() {
-        var eventType = EventTypeSpec(eventClass: OSType(kEventClassKeyboard), eventKind: UInt32(kEventHotKeyPressed))
-
-        let callback: EventHandlerUPP = { (nextHandler, event, userData) -> OSStatus in
+        let callback: EventHandlerUPP = { _, event, _ -> OSStatus in
             var hotKeyID = EventHotKeyID()
             let status = GetEventParameter(
                 event,
@@ -106,51 +116,15 @@ class HotkeyManager: ObservableObject {
                 &hotKeyID
             )
 
-            if status == noErr {
-                // 在主线程执行回调
+            if status == noErr, let action = HotkeyAction(rawValue: hotKeyID.id) {
                 DispatchQueue.main.async {
-                    HotkeyManager.shared.handleHotkey(id: hotKeyID.id)
+                    HotkeyManager.shared.onAction?(action)
                 }
             }
-
             return noErr
         }
 
-        InstallEventHandler(
-            GetEventDispatcherTarget(),
-            callback,
-            1,
-            &eventType,
-            nil,
-            &eventHandler
-        )
-    }
-
-    /// 处理快捷键事件
-    private func handleHotkey(id: UInt32) {
-        switch id {
-        case 1:  // start
-            onStart?()
-        case 2:  // stop
-            onStop?()
-        case 3:  // capture
-            onCapture?()
-        default:
-            break
-        }
-    }
-
-    /// 注销所有快捷键
-    func unregisterHotkeys() {
-        for (_, hotKeyRef) in hotkeys {
-            UnregisterEventHotKey(hotKeyRef)
-        }
-        hotkeys.removeAll()
-
-        if let handler = eventHandler {
-            RemoveEventHandler(handler)
-            eventHandler = nil
-        }
+        InstallEventHandler(GetEventDispatcherTarget(), callback, 1, &eventType, nil, &eventHandler)
     }
 
     deinit {

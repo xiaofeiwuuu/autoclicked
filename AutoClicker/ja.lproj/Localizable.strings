@@ -1,21 +1,14 @@
-/* アプリタイトル */
-"app_title" = "AutoClicker";
-"app_author" = "TinyWuyou";
-
 /* 基本設定 */
 "click_interval" = "クリック間隔:";
 "click_count" = "クリック回数:";
+"run_duration" = "実行時間:";
 "mouse_button" = "マウスボタン:";
 "click_type" = "クリックタイプ:";
-"click_mode" = "クリックモード:";
 "delay_start" = "遅延開始:";
 
 /* ボタン */
 "start" = "開始";
 "stop" = "停止";
-"capture" = "キャプチャ";
-"capture_position" = "位置をキャプチャ";
-"capturing" = "キャプチャ中";
 
 /* モード */
 "follow_mouse" = "マウスに追従";
@@ -33,24 +26,20 @@
 "triple_click" = "トリプル";
 
 /* ヒューマナイズ設定 */
-"humanize" = "ヒューマナイズ";
 "delay_variation" = "遅延変動:";
 "position_jitter" = "位置ジッター:";
 
 /* 座標設定 */
-"coordinates" = "座標:";
-"start_point" = "開始点";
-"end_point" = "終了点";
 
 /* 時間単位 */
 "milliseconds" = "ミリ秒";
 "seconds" = "秒";
 "minutes" = "分";
+"hours" = "時間";
 
 /* ヒント */
 "unlimited" = "(0=無制限)";
 "immediately" = "(0 = 即時)";
-"area_size" = "エリアサイズ";
 
 /* ホットキー */
 "global_hotkeys" = "グローバルホットキー";
@@ -60,9 +49,9 @@
 
 /* 設定 */
 "settings" = "設定";
+"ok" = "OK";
 "language" = "言語";
 "theme" = "テーマ";
-"appearance" = "外観";
 
 /* テーマ */
 "theme_system" = "システム";
@@ -75,3 +64,39 @@
 "stopped" = "停止";
 "clicked_count" = "クリック数:";
 "times" = "回";
+
+/* Emergency Stop */
+"emergency_stop_hint" = "緊急停止：Esc キーを押すか、マウスを左右にすばやく振る";
+
+/* Area Selection */
+"select_area" = "画面で範囲を選択";
+"select_area_hint" = "ドラッグして範囲を選択 · Esc でキャンセル";
+
+/* Screen Picking */
+"select_point" = "画面で位置を選択";
+"select_point_hint" = "自動クリックする位置をクリック · Esc でキャンセル";
+"area_not_selected" = "範囲が選択されていません";
+"position_not_selected" = "位置が選択されていません";
+"preview" = "プレビュー";
+"follow_window" = "ウィンドウに追従:";
+
+/* Sections */
+"section_click" = "クリック設定";
+"section_target" = "クリック位置";
+"section_humanize" = "人間らしさ";
+"follow_mouse_hint" = "ポインタの現在位置をクリックします";
+
+/* Sequence */
+"sequence_mode" = "シーケンス";
+"add_position" = "位置を追加";
+"record" = "記録";
+"edit_steps" = "ステップを編集";
+"steps_count" = "%d ステップ";
+"sequence_empty" = "ステップがありません";
+"loop_count" = "ループ回数:";
+"round_interval" = "ループ間隔:";
+"recording_hint" = "%d ステップ記録 · Esc または ⌘⇧X で終了";
+"step_drag" = "ドラッグ";
+"step_scroll" = "スクロール";
+"wait_before" = "待機";
+"clear_all" = "クリア";

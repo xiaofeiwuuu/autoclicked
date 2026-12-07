@@ -23,7 +23,8 @@ class AccessibilityManager: ObservableObject {
 
     /// 检查是否已授予辅助功能权限
     func checkPermission() {
-        let options: NSDictionary = [kAXTrustedCheckOptionPrompt.takeRetainedValue() as String: false]
+        // 全局常量不归我们所有，必须用 takeUnretainedValue，否则每次调用都会多释放一次
+        let options: NSDictionary = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: false]
         let trusted = AXIsProcessTrustedWithOptions(options)
         hasPermission = trusted
     }
@@ -32,7 +33,7 @@ class AccessibilityManager: ObservableObject {
     func requestPermission() {
         // 使用 prompt: true 会让系统自动弹出对话框
         // 用户可以选择是否跳转到系统设置
-        let options: NSDictionary = [kAXTrustedCheckOptionPrompt.takeRetainedValue() as String: true]
+        let options: NSDictionary = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true]
         hasPermission = AXIsProcessTrustedWithOptions(options)
     }
 

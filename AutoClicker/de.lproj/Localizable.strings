@@ -1,21 +1,14 @@
-/* App-Titel */
-"app_title" = "AutoClicker";
-"app_author" = "TinyWuyou";
-
 /* Grundeinstellungen */
 "click_interval" = "Klickintervall:";
 "click_count" = "Klickanzahl:";
+"run_duration" = "Laufzeit:";
 "mouse_button" = "Maustaste:";
 "click_type" = "Klicktyp:";
-"click_mode" = "Klickmodus:";
 "delay_start" = "Verzögerter Start:";
 
 /* Schaltflächen */
 "start" = "Start";
 "stop" = "Stopp";
-"capture" = "Erfassen";
-"capture_position" = "Position erfassen";
-"capturing" = "Erfassung läuft";
 
 /* Modi */
 "follow_mouse" = "Maus folgen";
@@ -33,24 +26,20 @@
 "triple_click" = "Dreifach";
 
 /* Humanisierungseinstellungen */
-"humanize" = "Humanisieren";
 "delay_variation" = "Verzögerungsvariation:";
 "position_jitter" = "Positionsschwankung:";
 
 /* Koordinateneinstellungen */
-"coordinates" = "Koordinaten:";
-"start_point" = "Startpunkt";
-"end_point" = "Endpunkt";
 
 /* Zeiteinheiten */
 "milliseconds" = "ms";
 "seconds" = "s";
 "minutes" = "min";
+"hours" = "h";
 
 /* Tipps */
 "unlimited" = "(0=Unbegrenzt)";
 "immediately" = "(0 = Sofort)";
-"area_size" = "Bereichsgröße";
 
 /* Tastenkombinationen */
 "global_hotkeys" = "Globale Tastenkombinationen";
@@ -60,9 +49,9 @@
 
 /* Einstellungen */
 "settings" = "Einstellungen";
+"ok" = "OK";
 "language" = "Sprache";
 "theme" = "Design";
-"appearance" = "Erscheinungsbild";
 
 /* Designs */
 "theme_system" = "System";
@@ -75,3 +64,39 @@
 "stopped" = "Gestoppt";
 "clicked_count" = "Klicks:";
 "times" = "Mal";
+
+/* Emergency Stop */
+"emergency_stop_hint" = "Not-Stopp: Esc drücken oder die Maus schnell hin und her bewegen";
+
+/* Area Selection */
+"select_area" = "Bereich auf dem Bildschirm auswählen";
+"select_area_hint" = "Ziehen, um einen Bereich auszuwählen · Esc zum Abbrechen";
+
+/* Screen Picking */
+"select_point" = "Position auf dem Bildschirm wählen";
+"select_point_hint" = "Auf die gewünschte Stelle klicken · Esc zum Abbrechen";
+"area_not_selected" = "Kein Bereich ausgewählt";
+"position_not_selected" = "Keine Position ausgewählt";
+"preview" = "Vorschau";
+"follow_window" = "Fenster folgen:";
+
+/* Sections */
+"section_click" = "Klick";
+"section_target" = "Ziel";
+"section_humanize" = "Humanisierung";
+"follow_mouse_hint" = "Klickt an der aktuellen Zeigerposition";
+
+/* Sequence */
+"sequence_mode" = "Sequenz";
+"add_position" = "Position hinzufügen";
+"record" = "Aufnehmen";
+"edit_steps" = "Schritte bearbeiten";
+"steps_count" = "%d Schritte";
+"sequence_empty" = "Noch keine Schritte";
+"loop_count" = "Durchläufe:";
+"round_interval" = "Pause je Durchlauf:";
+"recording_hint" = "%d Schritte · Esc oder ⌘⇧X zum Beenden";
+"step_drag" = "Ziehen";
+"step_scroll" = "Scrollen";
+"wait_before" = "warten";
+"clear_all" = "Leeren";
