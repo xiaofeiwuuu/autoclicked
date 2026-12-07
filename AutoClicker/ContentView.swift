@@ -9,12 +9,19 @@ import SwiftUI
 
 /// 主窗口：只负责把各部分摆在一起，状态和行为都在 ClickerViewModel 里
 struct ContentView: View {
-    @StateObject private var viewModel = ClickerViewModel()
+    @StateObject private var viewModel: ClickerViewModel
     // 观察语言和主题，切换后整个界面重新渲染
     @ObservedObject private var localizationManager = LocalizationManager.shared
     @ObservedObject private var themeManager = ThemeManager.shared
 
     @State private var showingSettings = false
+
+    /// - Parameter viewModel: 默认新建一个；传入现成的用于给界面截图（见 README 里的图）
+    @MainActor
+    init(viewModel: ClickerViewModel? = nil) {
+        // wrappedValue 是延迟求值的，SwiftUI 只在视图第一次出现时建一次
+        _viewModel = StateObject(wrappedValue: viewModel ?? ClickerViewModel())
+    }
 
     var body: some View {
         VStack(spacing: 12) {
