@@ -21,7 +21,7 @@ English | **[中文](README.md)**
 
 **Requirements**: macOS 15.1 or later, Apple silicon or Intel.
 
-1. Download [AutoClicker.zip](app/AutoClicker.zip) (about 2.6 MB) and extract it.
+1. Download [AutoClicker.zip](app/AutoClicker.zip) (about 3.5 MB) and extract it.
 2. Drag `AutoClicker.app` into the Applications folder.
 3. On first launch macOS reports that the developer cannot be verified, because the app is not notarized by Apple. Open System Settings → Privacy & Security and click **Open Anyway** at the bottom of the page.
 4. Grant Accessibility permission as described below.

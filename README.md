@@ -21,7 +21,7 @@
 
 **系统要求**：macOS 15.1 或更高版本，Apple 芯片和 Intel 均可。
 
-1. 下载 [AutoClicker.zip](app/AutoClicker.zip)（约 2.6 MB）并解压。
+1. 下载 [AutoClicker.zip](app/AutoClicker.zip)（约 3.5 MB）并解压。
 2. 把 `AutoClicker.app` 拖到「应用程序」文件夹。
 3. 首次打开时系统会提示"无法验证开发者"，因为应用没有经过 Apple 公证。打开「系统设置 → 隐私与安全性」，在页面底部点击**仍要打开**。
 4. 按下一节授予辅助功能权限。
