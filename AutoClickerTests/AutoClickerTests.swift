@@ -325,6 +325,76 @@ struct SequenceRecordingTests {
     }
 }
 
+struct SequenceHistoryTests {
+
+    private func steps(_ count: Int) -> [SequenceStep] {
+        (0..<count).map { SequenceStep(position: CGPoint(x: $0, y: $0)) }
+    }
+
+    @Test func newestFirstAndEmptyIgnored() {
+        var history = SequenceHistory()
+        let first = steps(1), second = steps(2)
+
+        history.record([])
+        history.record(first)
+        history.record(second)
+
+        #expect(history.entries.map(\.steps) == [second, first])
+    }
+
+    @Test func sameStepsAreNotRecordedTwice() {
+        var history = SequenceHistory()
+        let first = steps(1), second = steps(2)
+
+        history.record(first, at: Date(timeIntervalSince1970: 1))
+        history.record(second, at: Date(timeIntervalSince1970: 2))
+        history.record(first, at: Date(timeIntervalSince1970: 3))
+
+        #expect(history.entries.map(\.steps) == [first, second])  // 提到最前
+        #expect(history.entries.first?.date == Date(timeIntervalSince1970: 3))
+    }
+
+    @Test func oldestEntriesAreDroppedBeyondCapacity() {
+        var history = SequenceHistory()
+        let all = (0..<SequenceHistory.capacity + 5).map { _ in steps(1) }
+        all.forEach { history.record($0) }
+
+        #expect(history.entries.count == SequenceHistory.capacity)
+        #expect(history.entries.first?.steps == all.last)
+    }
+
+    @Test func historyRoundTripsThroughFile() {
+        let url = FileManager.default.temporaryDirectory
+            .appendingPathComponent("AutoClickerTests-\(UUID().uuidString)/history.json")
+        defer { try? FileManager.default.removeItem(at: url.deletingLastPathComponent()) }
+        let store = SequenceHistoryStore(fileURL: url)
+
+        #expect(store.load().entries.isEmpty)
+
+        var history = SequenceHistory()
+        history.record(steps(3))
+        store.save(history)
+
+        #expect(store.load() == history)
+    }
+
+    @MainActor
+    @Test func clearingAndRestoringKeepsNothingLost() {
+        let viewModel = ClickerViewModel(store: nil, historyStore: nil)
+        let first = steps(2), second = steps(3)
+
+        viewModel.settings.steps = first
+        viewModel.clearSteps()
+        #expect(viewModel.settings.steps.isEmpty)
+        #expect(viewModel.history.entries.map(\.steps) == [first])  // 清空前记下了
+
+        viewModel.settings.steps = second
+        viewModel.restoreHistory(id: viewModel.history.entries[0].id)
+        #expect(viewModel.settings.steps == first)
+        #expect(viewModel.history.entries.map(\.steps) == [second, first])  // 被替换的也记下了
+    }
+}
+
 struct SettingsStoreTests {
 
     @Test func settingsRoundTripThroughDefaults() throws {

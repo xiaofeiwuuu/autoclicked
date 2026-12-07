@@ -100,3 +100,6 @@
 "step_scroll" = "Défilement";
 "wait_before" = "attente";
 "clear_all" = "Effacer";
+"history" = "Historique";
+"history_empty" = "Aucun historique";
+"restore" = "Restaurer";

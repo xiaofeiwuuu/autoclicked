@@ -100,3 +100,6 @@
 "step_scroll" = "Scrollen";
 "wait_before" = "warten";
 "clear_all" = "Leeren";
+"history" = "Verlauf";
+"history_empty" = "Noch kein Verlauf";
+"restore" = "Laden";

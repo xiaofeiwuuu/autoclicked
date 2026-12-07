@@ -62,7 +62,8 @@ final class SequenceRecorder {
         return recording.finish(anchor: WindowAnchor.topmostWindow(atAppKitPoint:))
     }
 
-    private static func recordedEvent(from event: NSEvent) -> RecordedEvent? {
+    /// 把系统事件换算成录制用的事件（不是 private：实机测试用它验证"发出去的事件录回来是否一致"）
+    static func recordedEvent(from event: NSEvent) -> RecordedEvent? {
         let kind: RecordedEvent.Kind
         var button = MouseButton.left
 

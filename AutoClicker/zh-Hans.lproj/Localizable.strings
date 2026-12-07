@@ -98,3 +98,6 @@
 "step_scroll" = "滚动";
 "wait_before" = "等待";
 "clear_all" = "清空";
+"history" = "历史记录";
+"history_empty" = "暂无历史记录";
+"restore" = "恢复";

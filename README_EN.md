@@ -35,6 +35,7 @@ Extract and double-click to run. Requires Accessibility permission on first laun
    - **Add Position**: pick click positions on screen one by one
    - **Record**: perform the actions once; clicks, double-clicks, drags and scrolling are captured with their timing. Press `Esc` or `⌘⇧X` to finish (keyboard input is never recorded)
    - **Edit Steps**: change each step's wait time and order, or delete it
+   - **History**: the last 20 sequences that were run or cleared are kept automatically and can be restored
 
 After picking you can preview the click target and choose to **follow the window**: when the target window is moved, clicks still land on the same spot inside it
 

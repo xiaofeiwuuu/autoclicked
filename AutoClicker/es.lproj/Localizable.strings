@@ -100,3 +100,6 @@
 "step_scroll" = "Desplazar";
 "wait_before" = "espera";
 "clear_all" = "Vaciar";
+"history" = "Historial";
+"history_empty" = "Sin historial";
+"restore" = "Restaurar";

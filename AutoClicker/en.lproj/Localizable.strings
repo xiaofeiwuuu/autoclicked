@@ -98,3 +98,6 @@
 "step_scroll" = "Scroll";
 "wait_before" = "wait";
 "clear_all" = "Clear";
+"history" = "History";
+"history_empty" = "No history yet";
+"restore" = "Restore";

@@ -100,3 +100,6 @@
 "step_scroll" = "スクロール";
 "wait_before" = "待機";
 "clear_all" = "クリア";
+"history" = "履歴";
+"history_empty" = "履歴はありません";
+"restore" = "復元";

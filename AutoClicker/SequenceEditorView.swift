@@ -16,12 +16,39 @@ struct SequenceEditorView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.colorScheme) private var colorScheme
 
+    enum Tab: Hashable {
+        case steps, history
+    }
+
+    @State private var tab: Tab
+
+    init(viewModel: ClickerViewModel, initialTab: Tab = .steps) {
+        self.viewModel = viewModel
+        _tab = State(initialValue: initialTab)
+    }
+
+    private static let listHeight: CGFloat = 300
+
+    private static let dateFormatter: DateFormatter = {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "yyyy-MM-dd HH:mm"
+        return formatter
+    }()
+
     var body: some View {
         VStack(spacing: 14) {
-            Text("edit_steps".localized)
-                .font(.system(size: 15, weight: .semibold))
+            GlassSegmented(
+                options: [Tab.steps, .history],
+                title: { ($0 == .steps ? "edit_steps" : "history").localized },
+                selection: $tab,
+                height: 30
+            )
 
-            stepList
+            if tab == .steps {
+                stepList
+            } else {
+                historyList
+            }
 
             GlassCard {
                 SettingRow(title: followWindowTitle) {
@@ -35,11 +62,12 @@ struct SequenceEditorView: View {
             }
 
             HStack(spacing: 10) {
-                Button(action: viewModel.clearSteps) {
+                // 清空的是当前这一页：步骤（会先记进历史）或历史记录
+                Button(action: tab == .steps ? viewModel.clearSteps : viewModel.clearHistory) {
                     Label("clear_all".localized, systemImage: "trash")
                 }
                 .buttonStyle(GlassButtonStyle(height: 34))
-                .disabled(viewModel.settings.steps.isEmpty)
+                .disabled(tab == .steps ? viewModel.settings.steps.isEmpty : viewModel.history.entries.isEmpty)
 
                 Button(action: { dismiss() }) {
                     Text("ok".localized)
@@ -69,7 +97,7 @@ struct SequenceEditorView: View {
                     .font(.system(size: 13))
                     .foregroundStyle(.secondary)
                     .frame(maxWidth: .infinity)
-                    .frame(height: 300)
+                    .frame(height: Self.listHeight)
             } else {
                 ScrollView {
                     VStack(spacing: 6) {
@@ -78,7 +106,7 @@ struct SequenceEditorView: View {
                         }
                     }
                 }
-                .frame(height: 300)
+                .frame(height: Self.listHeight)
             }
         }
     }
@@ -126,6 +154,80 @@ struct SequenceEditorView: View {
         .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(palette.inset))
     }
 
+    // MARK: - 历史记录
+
+    private var historyList: some View {
+        GlassCard {
+            if viewModel.history.entries.isEmpty {
+                Text("history_empty".localized)
+                    .font(.system(size: 13))
+                    .foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: Self.listHeight)
+            } else {
+                ScrollView {
+                    VStack(spacing: 6) {
+                        ForEach(viewModel.history.entries) { entry in
+                            historyRow(entry)
+                        }
+                    }
+                }
+                .frame(height: Self.listHeight)
+            }
+        }
+    }
+
+    private func historyRow(_ entry: SequenceHistoryEntry) -> some View {
+        let palette = GlassPalette(scheme: colorScheme)
+        let isCurrent = entry.steps == viewModel.settings.steps
+
+        return HStack(spacing: 8) {
+            Image(systemName: "clock.arrow.circlepath")
+                .font(.system(size: 13))
+                .foregroundStyle(.secondary)
+                .frame(width: 18)
+
+            VStack(alignment: .leading, spacing: 1) {
+                Text(String(format: "steps_count".localized, entry.steps.count))
+                    .font(.system(size: 12, weight: .medium).monospacedDigit())
+                    .lineLimit(1)
+                Text(Self.dateFormatter.string(from: entry.date))
+                    .font(.system(size: 10).monospacedDigit())
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+            }
+
+            Spacer(minLength: 4)
+
+            // 这套步骤里有哪几种操作
+            ForEach(kinds(in: entry), id: \.self) { kind in
+                Image(systemName: icon(for: kind))
+                    .font(.system(size: 12))
+                    .foregroundStyle(.secondary)
+            }
+
+            Button(action: {
+                viewModel.restoreHistory(id: entry.id)
+                tab = .steps
+            }) {
+                Text("restore".localized)
+            }
+            .buttonStyle(GlassButtonStyle(height: 24))
+            .disabled(isCurrent || viewModel.isActive)
+
+            iconButton("xmark") { viewModel.removeHistory(id: entry.id) }
+        }
+        .padding(.horizontal, 8)
+        .frame(height: 40)
+        .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(palette.inset))
+    }
+
+    private func kinds(in entry: SequenceHistoryEntry) -> [SequenceStep.Kind] {
+        [SequenceStep.Kind.click, .drag, .scroll].filter { kind in
+            entry.steps.contains { $0.kind == kind }
+        }
+    }
+
     private func iconButton(_ systemName: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: systemName)
@@ -149,7 +251,11 @@ struct SequenceEditorView: View {
     // MARK: - 步骤描述
 
     private func icon(for step: SequenceStep) -> String {
-        switch step.kind {
+        icon(for: step.kind)
+    }
+
+    private func icon(for kind: SequenceStep.Kind) -> String {
+        switch kind {
         case .click: return "cursorarrow.click"
         case .drag: return "hand.draw"
         case .scroll: return "arrow.up.and.down"

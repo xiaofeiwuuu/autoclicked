@@ -100,3 +100,6 @@
 "step_scroll" = "捲動";
 "wait_before" = "等待";
 "clear_all" = "清空";
+"history" = "歷史記錄";
+"history_empty" = "暫無歷史記錄";
+"restore" = "還原";

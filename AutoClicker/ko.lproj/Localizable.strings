@@ -100,3 +100,6 @@
 "step_scroll" = "스크롤";
 "wait_before" = "대기";
 "clear_all" = "지우기";
+"history" = "기록";
+"history_empty" = "기록이 없습니다";
+"restore" = "복원";

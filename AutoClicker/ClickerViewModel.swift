@@ -19,6 +19,8 @@ final class ClickerViewModel: ObservableObject {
     @Published private(set) var isCountingDown = false
     @Published private(set) var countdownRemaining = 0
     @Published private(set) var isRecording = false
+    /// 用过的多点序列，最新的在前
+    @Published private(set) var history = SequenceHistory()
 
     var isRunning: Bool { engine.isRunning }
     var clickedCount: Int { engine.clickedCount }
@@ -39,6 +41,7 @@ final class ClickerViewModel: ObservableObject {
     private let recorder = SequenceRecorder()
     private let recordingIndicator = RecordingIndicator()
     private let store: SettingsStore?
+    private let historyStore: SequenceHistoryStore?
 
     private var windowsHiddenForRecording: [NSWindow] = []
 
@@ -49,8 +52,15 @@ final class ClickerViewModel: ObservableObject {
 
     /// - Parameter store: 设置保存的位置；传 nil 则不读不写。
     ///   默认在跑测试时不保存，避免测试改掉用户真实的设置。
-    init(store: SettingsStore? = ClickerViewModel.defaultStore) {
+    init(
+        store: SettingsStore? = ClickerViewModel.defaultStore,
+        historyStore: SequenceHistoryStore? = ClickerViewModel.defaultHistoryStore
+    ) {
         self.store = store
+        self.historyStore = historyStore
+        if let historyStore {
+            history = historyStore.load()
+        }
         if var saved = store?.load() {
             saved.dropStaleAnchors()
             settings = saved
@@ -102,6 +112,10 @@ final class ClickerViewModel: ObservableObject {
         return isRunningTests ? nil : SettingsStore(defaults: .standard)
     }
 
+    nonisolated static var defaultHistoryStore: SequenceHistoryStore? {
+        defaultStore == nil ? nil : .standard
+    }
+
     // MARK: - 启动 / 停止
 
     func start() {
@@ -113,6 +127,10 @@ final class ClickerViewModel: ObservableObject {
         guard accessibility.hasPermission else {
             accessibility.requestPermission()
             return
+        }
+
+        if settings.clickMode == .sequence {
+            rememberCurrentSteps()
         }
 
         if settings.delayStartSeconds > 0 {
@@ -256,8 +274,44 @@ final class ClickerViewModel: ObservableObject {
         settings.steps.swapAt(index, target)
     }
 
+    /// 清空前先记进历史，误点了还能找回来
     func clearSteps() {
+        rememberCurrentSteps()
         settings.steps.removeAll()
+    }
+
+    // MARK: - 历史记录
+
+    /// 用历史记录里的一条替换当前的步骤；当前的步骤先记进历史
+    func restoreHistory(id: SequenceHistoryEntry.ID) {
+        guard !isActive, !isRecording,
+              let entry = history.entries.first(where: { $0.id == id }) else { return }
+
+        rememberCurrentSteps()
+        settings.steps = entry.steps
+        // 记录时的窗口现在可能已经关了
+        settings.dropStaleAnchors()
+    }
+
+    func removeHistory(id: SequenceHistoryEntry.ID) {
+        updateHistory { $0.remove(id: id) }
+    }
+
+    func clearHistory() {
+        updateHistory { $0.removeAll() }
+    }
+
+    private func rememberCurrentSteps() {
+        let steps = settings.steps
+        updateHistory { $0.record(steps) }
+    }
+
+    private func updateHistory(_ change: (inout SequenceHistory) -> Void) {
+        var updated = history
+        change(&updated)
+        guard updated != history else { return }
+        history = updated
+        historyStore?.save(updated)
     }
 
     // MARK: - 录制
